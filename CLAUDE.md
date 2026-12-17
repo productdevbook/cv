@@ -103,7 +103,7 @@ Nothing hydrates. The scripts in `app/scripts/` are small, each page names its o
 reads and links without them. If you add something, check `bun run build` before and after and know the number.
 
 Hamur is pinned to an exact version. Its docs and types for that version are in `node_modules`; read
-those, not memory. `modules/compat.ts` works around a fault in it; delete it when an upgrade lets the build pass without.
+those, not memory.
 
 ## Colour
 

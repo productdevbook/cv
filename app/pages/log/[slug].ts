@@ -3,7 +3,6 @@ import { useContentPage } from '@hamur/content/html'
 import { renderMarkdownAst } from 'hamur/markdown'
 import { profile } from '../../../src/data/cv.ts'
 import { entryMeta } from '../../../src/data/seo.ts'
-import { pageScript } from '../../../modules/compat.ts'
 import { feedLink, pageHead } from '../../components/head.ts'
 import { esc } from '../../components/html.ts'
 import { row, viewName, when } from '../../components/log.ts'
@@ -17,7 +16,7 @@ export default function EntryPage(): string {
   if (!entry) return ''
   pageHead(entryMeta(entry))
   feedLink()
-  useHead({ script: [pageScript(reading)] })
+  useHead({ script: [reading] })
   const contents = `<ol>${entry.headings
     .filter(({ depth }) => depth === 2)
     .map(({ id, text }) => `<li><a href="#${esc(id)}">${esc(text)}</a></li>`)
