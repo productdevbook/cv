@@ -37,3 +37,7 @@ bun run dev
 
 [cv.txt](https://productdevbook.com/cv.txt), [cv.json](https://productdevbook.com/cv.json),
 [llms.txt](https://productdevbook.com/llms.txt) and the log's [feed](https://productdevbook.com/log/feed.xml).
+
+## License
+
+[MIT](LICENSE). The fonts keep their own licenses, which sit beside them.
