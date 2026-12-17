@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "profile": "html-mobile-v2",
+  "repository": "productdevbook/cv",
+  "revision": "e69ff4af93d81f7dac9e30b79b8d0cb3518617eb",
+  "pages": [
+    {
+      "path": "/",
+      "title": true,
+      "description": true,
+      "main": true,
+      "lang": true,
+      "alt": true,
+      "button": true,
+      "link": true,
+      "label": "notApplicable",
+      "headings": true,
+      "viewport": true,
+      "doctype": true
+    },
+    {
+      "path": "/log",
+      "title": true,
+      "description": true,
+      "main": true,
+      "lang": true,
+      "alt": "notApplicable",
+      "button": true,
+      "link": true,
+      "label": "notApplicable",
+      "headings": true,
+      "viewport": true,
+      "doctype": true
+    },
+    {
+      "path": "/log/chrome-remote-desktop-suspends-a-headless-server",
+      "title": true,
+      "description": true,
+      "main": true,
+      "lang": true,
+      "alt": "notApplicable",
+      "button": true,
+      "link": true,
+      "label": "notApplicable",
+      "headings": true,
+      "viewport": true,
+      "doctype": true
+    },
+    {
+      "path": "/links",
+      "title": true,
+      "description": true,
+      "main": true,
+      "lang": true,
+      "alt": "notApplicable",
+      "button": true,
+      "link": true,
+      "label": "notApplicable",
+      "headings": true,
+      "viewport": true,
+      "doctype": true
+    }
+  ]
+}
