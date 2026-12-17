@@ -16,6 +16,6 @@ export default function Links(): string {
       )
       .join('')}</ul></section>`,
   )
-  return `<main id="main"><div class="wrap">${title('Links', linksDescription)}</div>
-<div class="shore"><div class="wrap sheet">${days.join('')}</div></div></main>`
+  return `<div id="main"><div class="wrap">${title('Links', linksDescription)}</div>
+<div class="shore"><div class="wrap sheet">${days.join('')}</div></div></div>`
 }
