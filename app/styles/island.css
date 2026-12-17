@@ -1,0 +1,92 @@
+.scene {
+  position: relative;
+  width: 100%;
+}
+
+.slab {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  path[class] {
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 6;
+    stroke-linejoin: round;
+  }
+
+  .sea {
+    color: var(--cell);
+  }
+
+  .lit {
+    color: var(--lit);
+  }
+
+  .shade {
+    color: var(--shade);
+  }
+
+  /* WAVE in app/components/slab.ts sets each cell's delay from the same figure. */
+  .wave {
+    color: var(--t2);
+    animation: wave 10.472s ease-in-out infinite;
+  }
+}
+
+.sprite,
+.glow {
+  position: absolute;
+  pointer-events: none;
+}
+
+.frame {
+  opacity: 0;
+  animation: frame 2.4s linear infinite;
+}
+
+.still {
+  opacity: 1;
+}
+
+.glow {
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe9a8 0 4%, #ffd16699 10%, #ffd16633 34%, transparent 68%);
+}
+
+@keyframes wave {
+  0%,
+  50%,
+  100% {
+    color: var(--t1);
+  }
+
+  25% {
+    color: var(--t4);
+  }
+
+  75% {
+    color: var(--t0);
+  }
+}
+
+@keyframes frame {
+  0%,
+  12.4% {
+    opacity: 1;
+  }
+
+  12.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slab .wave,
+  .frame {
+    animation: none;
+  }
+}

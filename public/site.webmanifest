@@ -1,0 +1,16 @@
+{
+  "name": "Wind — Full Stack Developer",
+  "short_name": "Wind",
+  "description": "Full Stack Developer & Open Source Maintainer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e5468",
+  "theme_color": "#0e5468",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

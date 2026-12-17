@@ -1,0 +1,356 @@
+/* The CV on paper. Nothing here is fetched until someone prints. */
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: 'Cormorant';
+  src: url('/fonts/Cormorant-300.woff2') format('woff2');
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: 'Cormorant';
+  src: url('/fonts/Cormorant-500.woff2') format('woff2');
+  font-weight: 500;
+}
+
+@media print {
+  /* Paper is the shore: no sea to print light words on. */
+  :root:root {
+    color-scheme: light;
+    --foam: var(--ink);
+    --soft: var(--muted);
+    --mint: var(--muted);
+  }
+
+  .top,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .screen:has(+ .print-cv),
+  .copy {
+    display: none !important;
+  }
+}
+
+.print-cv {
+  display: none;
+}
+
+@media print {
+  .print-cv {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Geist', -apple-system, system-ui, sans-serif;
+    color: #1a1a1a;
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 12mm 14mm;
+    box-sizing: border-box;
+    width: 210mm;
+    height: 297mm;
+  }
+
+  /* ── Header ── */
+  .pcv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .pcv-header h1 {
+    font-family: 'Cormorant', Georgia, serif;
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .pcv-title {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #555;
+    margin: 6px 0 0;
+  }
+
+  .pcv-header-right {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-top: 4px;
+  }
+
+  .pcv-contact-info {
+    text-align: right;
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    color: #666;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-top: 2px;
+  }
+
+  .pcv-qr {
+    flex-shrink: 0;
+  }
+
+  .pcv-body h2 {
+    font-weight: inherit;
+  }
+
+  .pcv-qr svg {
+    display: block;
+    width: 56px;
+    height: 56px;
+  }
+
+  /* ── Divider ── */
+  .pcv-line {
+    height: 1px;
+    background: #e0ddd6;
+    margin: 10px 0;
+  }
+
+  /* ── Summary ── */
+  .pcv-summary {
+    font-size: 11px;
+    line-height: 1.65;
+    color: #444;
+    margin: 0;
+  }
+
+  /* ── Two column body ── */
+  .pcv-body {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 0 32px;
+    margin-top: 4px;
+    flex: 1;
+  }
+
+  /* ── Section headings ── */
+  .pcv-body section {
+    margin-bottom: 14px;
+  }
+
+  .pcv-body h2 {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #999;
+    margin: 0 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #eee;
+  }
+
+  /* ── Skills (left) ── */
+  .pcv-skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pcv-skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .pcv-skill-name {
+    font-size: 11px;
+    color: #1a1a1a;
+  }
+
+  .pcv-skill-level {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9.5px;
+    color: #888;
+  }
+
+  /* ── Tech stack (left) ── */
+  .pcv-tech-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pcv-tech-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .pcv-tech-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #999;
+  }
+
+  .pcv-tech-items {
+    font-size: 10.5px;
+    color: #333;
+    line-height: 1.5;
+  }
+
+  /* ── Spoken Languages (left) ── */
+  .pcv-spoken {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pcv-spoken-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pcv-spoken-name {
+    font-size: 11px;
+    color: #1a1a1a;
+    font-weight: 500;
+  }
+
+  .pcv-spoken-detail {
+    font-size: 10px;
+    color: #777;
+  }
+
+  /* ── Education (left) ── */
+  .pcv-edu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pcv-edu-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pcv-edu-name {
+    font-size: 11px;
+    color: #1a1a1a;
+  }
+
+  .pcv-edu-detail {
+    font-size: 10px;
+    color: #777;
+  }
+
+  /* ── Organizations (left) ── */
+  .pcv-org-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .pcv-org-item {
+    font-size: 10.5px;
+    color: #333;
+  }
+
+  /* ── Experience (right) ── */
+  .pcv-exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pcv-exp-title {
+    font-family: 'Cormorant', Georgia, serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    display: block;
+  }
+
+  .pcv-exp-meta {
+    font-size: 10px;
+    color: #888;
+    margin: 1px 0 0;
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+
+  .pcv-meta-sep {
+    color: #ccc;
+  }
+
+  .pcv-desc {
+    font-size: 10.5px;
+    color: #444;
+    margin: 4px 0 0;
+    line-height: 1.55;
+  }
+
+  /* ── Projects (right) ── */
+  .pcv-project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px 16px;
+  }
+
+  .pcv-project {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pcv-proj-name {
+    font-size: 10.5px;
+    color: #1a1a1a;
+    font-weight: 500;
+  }
+
+  .pcv-proj-detail {
+    font-size: 9.5px;
+    color: #888;
+  }
+
+  /* ── Contributions (right) ── */
+  .pcv-contrib-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+  }
+
+  .pcv-contrib {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pcv-contrib-name {
+    font-size: 10.5px;
+    color: #1a1a1a;
+  }
+
+  .pcv-contrib-detail {
+    font-size: 9.5px;
+    color: #888;
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "cv",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "engines": {
+    "bun": ">=1.4.5"
+  },
+  "scripts": {
+    "dev": "hamur dev",
+    "build": "hamur typecheck && hamur generate",
+    "typecheck": "hamur typecheck",
+    "preview": "hamur preview"
+  },
+  "dependencies": {
+    "@hamur/adapter-html": "0.3.1",
+    "@hamur/content": "0.3.1",
+    "@hamur/fonts": "0.3.1",
+    "@hamur/image": "0.3.1",
+    "@hamur/seo": "0.3.1",
+    "etiket": "^0.12.0",
+    "hamur": "0.3.1"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/bun": "^1.4.5",
+    "bun": "1.4.5",
+    "typescript": "^7.0.2",
+    "valibot": "^1.6.0"
+  },
+  "trustedDependencies": [
+    "bun"
+  ]
+}

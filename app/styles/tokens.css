@@ -1,0 +1,79 @@
+/* Day, then night. Nothing below this file names a colour of its own. */
+:root {
+  color-scheme: light dark;
+
+  --sea: light-dark(#0e5468, #07171f);
+  --cell: light-dark(#15657c, #0d2530);
+  --deep: light-dark(#0a3f50, #040f15);
+  --foam: light-dark(#fff, #eaf4f1);
+  --soft: light-dark(#cfe6e2, #a9c3c0);
+  --mint: light-dark(#a9e2c0, #86cfa3);
+  --lamp: #ffd166;
+  --on-lamp: #0a2a33;
+
+  --shore: light-dark(#e6f4ea, #0b1f1d);
+  --ink: light-dark(#0c2b2e, #e4f2ea);
+  --muted: light-dark(#37584f, #a3c2b3);
+  --line: light-dark(#a9d0b7, #24463c);
+
+  --onland: light-dark(#0c2b2e, #eaf6ef);
+  --t0: light-dark(#74b48c, #1b4636);
+  --t1: light-dark(#80bd97, #1f4e3c);
+  --t2: light-dark(#8dc7a2, #235743);
+  --t3: light-dark(#9bd1af, #285f4a);
+  --t4: light-dark(#b4e2c5, #327358);
+  --lit: light-dark(#5b9b76, #143629);
+  --shade: light-dark(#3f7c5b, #0e281f);
+
+  --gutter: clamp(20px, 4.5vw, 56px);
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+:root[data-scheme='light'] {
+  color-scheme: light;
+}
+
+:root[data-scheme='dark'] {
+  color-scheme: dark;
+}
+
+/* What a colour cannot say: which picture, which label, whether the lamps are lit.
+   Asked twice, because without JavaScript only the system knows. */
+.night-only,
+.glow {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme]) {
+    .day-only {
+      display: none;
+    }
+
+    .night-only,
+    .glow {
+      display: block;
+    }
+
+    .scene img,
+    .made {
+      filter: brightness(0.5) saturate(0.8);
+    }
+  }
+}
+
+:root[data-scheme='dark'] {
+  .day-only {
+    display: none;
+  }
+
+  .night-only,
+  .glow {
+    display: block;
+  }
+
+  .scene img,
+  .made {
+    filter: brightness(0.5) saturate(0.8);
+  }
+}

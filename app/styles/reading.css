@@ -1,0 +1,65 @@
+/* Links, the top of the log, and the missing page */
+.title-block {
+  padding-block: clamp(40px, 6vw, 72px) clamp(48px, 6vw, 80px);
+
+  h1 {
+    font-size: clamp(72px, 11vw, 144px);
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+  }
+
+  p {
+    max-width: 34em;
+    margin-top: 20px;
+    font-size: 21px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+}
+
+.sheet {
+  padding-block: 72px 96px;
+}
+
+.sheet .listed {
+  max-width: 46rem;
+  grid-template-columns: minmax(0, 1fr);
+
+  strong {
+    overflow-wrap: anywhere;
+  }
+}
+
+.sheet section + section {
+  margin-top: 64px;
+}
+
+.sheet section h2 {
+  margin-bottom: 24px;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+
+.adrift {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 72px;
+  padding-block: 56px 88px;
+
+  h1 {
+    font-size: clamp(110px, 18vw, 220px);
+    letter-spacing: -0.04em;
+    line-height: 0.88;
+  }
+
+  p {
+    margin-top: 22px;
+    font-size: 21px;
+  }
+
+  .scene {
+    flex: 0 1 460px;
+  }
+}
