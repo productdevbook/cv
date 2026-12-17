@@ -15,13 +15,13 @@
     "preview": "hamur preview"
   },
   "dependencies": {
-    "@hamur/adapter-html": "0.3.1",
-    "@hamur/content": "0.3.1",
-    "@hamur/fonts": "0.3.1",
-    "@hamur/image": "0.3.1",
-    "@hamur/seo": "0.3.1",
+    "@hamur/adapter-html": "0.3.2",
+    "@hamur/content": "0.3.2",
+    "@hamur/fonts": "0.3.2",
+    "@hamur/image": "0.3.2",
+    "@hamur/seo": "0.3.2",
     "etiket": "^0.12.0",
-    "hamur": "0.3.1"
+    "hamur": "0.3.2"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

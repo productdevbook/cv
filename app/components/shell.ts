@@ -3,7 +3,6 @@ import { profile } from '../../src/data/cv.ts'
 import { esc } from './html.ts'
 import { printCv } from './print-cv.ts'
 import { sponsors } from './sponsors.ts'
-import { pageScript } from '../../modules/compat.ts'
 import scheme from '../scripts/scheme.ts?script'
 import '../styles/main.css'
 
@@ -52,7 +51,7 @@ export function shell(path: string, children: string) {
                 : 'light'
         },
       },
-      pageScript(scheme),
+      scheme,
     ],
   })
   /* Cloudflare hides what looks like an address behind a script, a unit name in a log included. */
