@@ -1,0 +1,59 @@
+name: Unlighthouse
+
+on:
+  pull_request:
+  # Writes a new baseline; review it and commit it as .github/unlighthouse.json.
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: unlighthouse-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      report: ${{ steps.scan.outputs.html-report }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - name: Check the HTML
+        id: scan
+        uses: harlan-zw/unlighthouse/packages/github-action@7122f8097a11643c0c54726eb9437fddf9e71ff8
+        with:
+          build-dir: .output/public
+          paths: /,/log,/log/chrome-remote-desktop-suspends-a-headless-server,/links
+          baseline: ${{ github.event_name == 'pull_request' && '.github/unlighthouse.json' || '' }}
+      - name: Save the baseline for review
+        if: github.event_name == 'workflow_dispatch' && steps.scan.outputs.snapshot-path != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unlighthouse-baseline
+          path: ${{ steps.scan.outputs.snapshot-path }}
+
+  # Apart from the build, so that nothing a pull request runs can write to it.
+  comment:
+    needs: build
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && needs.build.outputs.report != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+      checks: write
+    steps:
+      - uses: harlan-zw/unlighthouse/packages/github-action/comment@7122f8097a11643c0c54726eb9437fddf9e71ff8
+        with:
+          check: 'true'
+          report: ${{ needs.build.outputs.report }}
